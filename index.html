@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Tu Guaina | Arte, talleres y tatuajes</title>
+
+  <meta 
+    name="description" 
+    content="Tu Guaina es un universo artístico de pintura, dibujo, filosofía del arte, talleres creativos y tatuajes de autor."
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <div class="noise"></div>
+  <div class="custom-cursor"></div>
+
+  <header class="site-header" id="siteHeader">
+    <a href="#" class="brand" aria-label="Ir al inicio">
+      <span class="brand-mark">TG</span>
+      <span class="brand-name">Tu Guaina</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      <a href="#obra">Obra</a>
+      <a href="#tatuajes">Tatuajes</a>
+      <a href="#talleres">Talleres</a>
+      <a href="#filosofia">Filosofía</a>
+      <a href="#turnos">Turnos</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <aside class="mobile-menu" id="mobileMenu">
+    <nav>
+      <a href="#obra">Obra</a>
+      <a href="#tatuajes">Tatuajes</a>
+      <a href="#talleres">Talleres</a>
+      <a href="#filosofia">Filosofía</a>
+      <a href="#turnos">Turnos</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="hero section" id="inicio">
+      <div class="hero-content reveal">
+        <p class="eyebrow">Arte · piel · pensamiento</p>
+
+        <h1>
+          Un universo visual donde el arte se vuelve experiencia.
+        </h1>
+
+        <p class="hero-description">
+          Tu Guaina reúne pintura, dibujo, filosofía del arte, talleres creativos
+          y tatuajes de autor en una identidad sensible, intensa y profundamente humana.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#turnos" class="btn btn-primary">Reservar turno</a>
+          <a href="#obra" class="btn btn-secondary">Ver obra</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="hero-image-card parallax-card">
+          <div class="image-placeholder">
+            <span>Imagen principal</span>
+          </div>
+        </div>
+
+        <div class="floating-note">
+          <span>01</span>
+          <p>Obra viva, tinta, símbolos y pensamiento visual.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-marquee">
+      <div class="marquee-track">
+        <span>Pintura</span>
+        <span>Dibujo</span>
+        <span>Tatuajes</span>
+        <span>Talleres</span>
+        <span>Filosofía del arte</span>
+        <span>Arte de autor</span>
+      </div>
+    </section>
+
+    <section class="section manifesto" id="filosofia">
+      <div class="section-label reveal">Manifiesto</div>
+
+      <div class="manifesto-content reveal">
+        <h2>
+          Dibujar también es pensar. Tatuar también es narrar.
+        </h2>
+
+        <p>
+          Cada obra nace como una conversación entre cuerpo, símbolo, memoria y presente.
+          La línea no solo decora: revela, acompaña y transforma.
+        </p>
+      </div>
+    </section>
+
+    <section class="section services" id="servicios">
+      <div class="section-header reveal">
+        <p class="eyebrow">Servicios</p>
+        <h2>Formas de entrar al universo Tu Guaina</h2>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card reveal">
+          <span class="service-number">01</span>
+          <h3>Tatuajes de autor</h3>
+          <p>
+            Diseños personalizados con una mirada artística, simbólica y sensible.
+          </p>
+          <a href="#turnos">Consultar turno</a>
+        </article>
+
+        <article class="service-card reveal">
+          <span class="service-number">02</span>
+          <h3>Talleres de arte</h3>
+          <p>
+            Espacios creativos para explorar dibujo, pintura, percepción y lenguaje visual.
+          </p>
+          <a href="#talleres">Ver talleres</a>
+        </article>
+
+        <article class="service-card reveal">
+          <span class="service-number">03</span>
+          <h3>Obra artística</h3>
+          <p>
+            Pinturas, dibujos, piezas visuales y universos gráficos disponibles para ver o consultar.
+          </p>
+          <a href="#obra">Explorar obra</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="obra">
+      <div class="section-header reveal">
+        <p class="eyebrow">Portfolio</p>
+        <h2>Obras, símbolos y fragmentos visuales</h2>
+      </div>
+
+      <div class="gallery-filters reveal">
+        <button class="filter-btn active" data-filter="all">Todo</button>
+        <button class="filter-btn" data-filter="arte">Arte</button>
+        <button class="filter-btn" data-filter="tattoo">Tatuajes</button>
+        <button class="filter-btn" data-filter="taller">Talleres</button>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="gallery-item reveal" data-category="arte">
+          <div class="image-placeholder large">
+            <span>Obra 01</span>
+          </div>
+          <h3>Serie visual</h3>
+          <p>Pintura / dibujo</p>
+        </article>
+
+        <article class="gallery-item reveal" data-category="tattoo">
+          <div class="image-placeholder">
+            <span>Tattoo 01</span>
+          </div>
+          <h3>Tatuaje de autor</h3>
+          <p>Línea / símbolo</p>
+        </article>
+
+        <article class="gallery-item reveal" data-category="taller">
+          <div class="image-placeholder">
+            <span>Taller 01</span>
+          </div>
+          <h3>Encuentro creativo</h3>
+          <p>Arte / comunidad</p>
+        </article>
+
+        <article class="gallery-item reveal" data-category="arte">
+          <div class="image-placeholder tall">
+            <span>Obra 02</span>
+          </div>
+          <h3>Fragmento sensible</h3>
+          <p>Color / narrativa</p>
+        </article>
+
+        <article class="gallery-item reveal" data-category="tattoo">
+          <div class="image-placeholder">
+            <span>Tattoo 02</span>
+          </div>
+          <h3>Pieza en piel</h3>
+          <p>Diseño personalizado</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section tattoo-section" id="tatuajes">
+      <div class="split-layout">
+        <div class="split-text reveal">
+          <p class="eyebrow">Tatuajes</p>
+          <h2>Diseños que no buscan repetirse.</h2>
+          <p>
+            Cada tatuaje se piensa desde una idea, una imagen o una sensación.
+            El objetivo es crear una pieza con identidad propia, conectada con quien la lleva.
+          </p>
+
+          <ul class="feature-list">
+            <li>Diseños personalizados</li>
+            <li>Flash disponibles</li>
+            <li>Asesoramiento previo</li>
+            <li>Proceso cuidado y profesional</li>
+          </ul>
+
+          <a href="#turnos" class="btn btn-primary">Quiero tatuarme</a>
+        </div>
+
+        <div class="split-media reveal">
+          <div class="image-placeholder vertical">
+            <span>Imagen tattoo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section workshops" id="talleres">
+      <div class="section-header reveal">
+        <p class="eyebrow">Talleres</p>
+        <h2>Aprender a mirar, crear y pensar con las manos.</h2>
+      </div>
+
+      <div class="workshop-card reveal">
+        <div>
+          <h3>Taller de arte</h3>
+          <p>
+            Un espacio para explorar técnicas, sensibilidad visual y procesos creativos.
+          </p>
+        </div>
+
+        <div class="workshop-meta">
+          <span>Modalidad presencial</span>
+          <span>Cupos limitados</span>
+          <span>Nivel inicial/intermedio</span>
+        </div>
+
+        <a href="#turnos" class="btn btn-secondary">Consultar cupo</a>
+      </div>
+    </section>
+
+    <section class="section booking" id="turnos">
+      <div class="booking-content reveal">
+        <p class="eyebrow">Turnos</p>
+        <h2>Reservá una consulta para tatuaje o taller.</h2>
+        <p>
+          Contame qué idea tenés, en qué zona del cuerpo sería o qué taller te interesa.
+          Después coordinamos disponibilidad y próximos pasos.
+        </p>
+      </div>
+
+      <form class="booking-form reveal" id="bookingForm">
+        <div class="form-group">
+          <label for="name">Nombre</label>
+          <input type="text" id="name" name="name" placeholder="Tu nombre" />
+          <small class="error-message"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="service">Tipo de consulta</label>
+          <select id="service" name="service">
+            <option value="">Seleccionar</option>
+            <option value="tattoo">Tatuaje</option>
+            <option value="workshop">Taller</option>
+            <option value="art">Obra / arte</option>
+          </select>
+          <small class="error-message"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Mensaje</label>
+          <textarea id="message" name="message" placeholder="Contame tu idea"></textarea>
+          <small class="error-message"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          Enviar consulta
+        </button>
+
+        <p class="form-success" id="formSuccess">
+          Consulta lista. Podés conectar este formulario a WhatsApp, email o backend.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <h2>Tu Guaina</h2>
+      <p>Arte, talleres, filosofía y tatuajes de autor.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#obra">Obra</a>
+      <a href="#tatuajes">Tatuajes</a>
+      <a href="#talleres">Talleres</a>
+      <a href="#turnos">Turnos</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
