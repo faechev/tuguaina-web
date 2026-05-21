@@ -1,3 +1,13 @@
+/* ============================================================
+   TU GUAINA — MAIN SCRIPT
+   ============================================================ */
+
+const WHATSAPP_NUMBER = "5493764100192";
+const WHATSAPP_DEFAULT_MESSAGE = "Hola Tu Guaina! Quiero hacer una consulta.";
+
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isTouchDevice = window.matchMedia("(hover: none)").matches;
+
 const header = document.querySelector("#siteHeader");
 const menuToggle = document.querySelector("#menuToggle");
 const mobileMenu = document.querySelector("#mobileMenu");
@@ -9,31 +19,74 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 const galleryItems = document.querySelectorAll(".gallery-item");
 const bookingForm = document.querySelector("#bookingForm");
 const formSuccess = document.querySelector("#formSuccess");
+const backToTopBtn = document.querySelector("#backToTop");
+const footerYear = document.querySelector("#footerYear");
 
-let mouseX = 0;
-let mouseY = 0;
-let cursorX = 0;
-let cursorY = 0;
+/* ============================================================
+   WHATSAPP HELPER
+   ============================================================ */
+
+function buildWhatsAppUrl(message) {
+  const text = encodeURIComponent(message || WHATSAPP_DEFAULT_MESSAGE);
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+}
+
+function initWhatsAppLinks() {
+  const waLinks = document.querySelectorAll("[data-wa-message]");
+
+  waLinks.forEach((link) => {
+    const message = link.dataset.waMessage;
+    link.setAttribute("href", buildWhatsAppUrl(message));
+    link.setAttribute("target", "_blank");
+    link.setAttribute("rel", "noopener noreferrer");
+  });
+}
+
+/* ============================================================
+   HEADER SCROLL (rAF-throttled)
+   ============================================================ */
+
+let scrollTicking = false;
 
 function handleHeaderScroll() {
   if (!header) return;
 
-  if (window.scrollY > 24) {
-    header.classList.add("scrolled");
-  } else {
-    header.classList.remove("scrolled");
+  const scrolled = window.scrollY > 24;
+  header.classList.toggle("scrolled", scrolled);
+
+  if (backToTopBtn) {
+    backToTopBtn.classList.toggle("visible", window.scrollY > 600);
+  }
+
+  const progress = document.querySelector(".scroll-progress");
+  if (progress) {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progressWidth = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    progress.style.width = `${progressWidth}%`;
   }
 }
+
+function onScroll() {
+  if (scrollTicking) return;
+  scrollTicking = true;
+  requestAnimationFrame(() => {
+    handleHeaderScroll();
+    scrollTicking = false;
+  });
+}
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
 
 function toggleMobileMenu() {
   if (!menuToggle || !mobileMenu) return;
 
-  menuToggle.classList.toggle("open");
-  mobileMenu.classList.toggle("open");
-
-  const isOpen = mobileMenu.classList.contains("open");
+  const isOpen = mobileMenu.classList.toggle("open");
+  menuToggle.classList.toggle("open", isOpen);
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
   menuToggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
-
+  mobileMenu.setAttribute("aria-hidden", String(!isOpen));
   document.body.style.overflow = isOpen ? "hidden" : "";
 }
 
@@ -42,7 +95,9 @@ function closeMobileMenu() {
 
   menuToggle.classList.remove("open");
   mobileMenu.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
   menuToggle.setAttribute("aria-label", "Abrir menú");
+  mobileMenu.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
 }
 
@@ -62,14 +117,22 @@ function initMobileMenu() {
   });
 }
 
+/* ============================================================
+   REVEAL ANIMATIONS
+   ============================================================ */
+
 function initRevealAnimations() {
   if (!revealElements.length) return;
+
+  if (prefersReducedMotion) {
+    revealElements.forEach((el) => el.classList.add("visible"));
+    return;
+  }
 
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-
         entry.target.classList.add("visible");
         observer.unobserve(entry.target);
       });
@@ -86,38 +149,37 @@ function initRevealAnimations() {
   });
 }
 
-function initCustomCursor() {
-  if (!cursor) return;
+/* ============================================================
+   CUSTOM CURSOR (desktop, hover-capable only)
+   ============================================================ */
 
-  const interactiveElements = document.querySelectorAll(
-    "a, button, input, textarea, select, .service-card, .gallery-item"
-  );
+function initCustomCursor() {
+  if (!cursor || prefersReducedMotion || isTouchDevice) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  const interactiveSelector = "a, button, input, textarea, select, .service-card, .gallery-item, summary";
+  let mouseX = 0;
+  let mouseY = 0;
+  let cursorX = 0;
+  let cursorY = 0;
+  let rafId = null;
+
+  function animate() {
+    cursorX += (mouseX - cursorX) * 0.22;
+    cursorY += (mouseY - cursorY) * 0.22;
+    cursor.style.transform = `translate(${cursorX}px, ${cursorY}px) translate(-50%, -50%)`;
+    rafId = requestAnimationFrame(animate);
+  }
 
   window.addEventListener("mousemove", (event) => {
     mouseX = event.clientX;
     mouseY = event.clientY;
+    if (rafId === null) animate();
   });
 
-  function animateCursor() {
-    cursorX += (mouseX - cursorX) * 0.18;
-    cursorY += (mouseY - cursorY) * 0.18;
-
-    cursor.style.left = `${cursorX}px`;
-    cursor.style.top = `${cursorY}px`;
-
-    requestAnimationFrame(animateCursor);
-  }
-
-  animateCursor();
-
-  interactiveElements.forEach((element) => {
-    element.addEventListener("mouseenter", () => {
-      cursor.classList.add("active");
-    });
-
-    element.addEventListener("mouseleave", () => {
-      cursor.classList.remove("active");
-    });
+  document.querySelectorAll(interactiveSelector).forEach((element) => {
+    element.addEventListener("mouseenter", () => cursor.classList.add("active"));
+    element.addEventListener("mouseleave", () => cursor.classList.remove("active"));
   });
 
   document.addEventListener("mouseleave", () => {
@@ -129,28 +191,25 @@ function initCustomCursor() {
   });
 }
 
+/* ============================================================
+   PARALLAX CARDS
+   ============================================================ */
+
 function initParallaxCards() {
-  if (!parallaxCards.length) return;
+  if (!parallaxCards.length || prefersReducedMotion || isTouchDevice) return;
 
   parallaxCards.forEach((card) => {
     card.addEventListener("mousemove", (event) => {
       const rect = card.getBoundingClientRect();
-
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
-
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
 
-      const rotateX = ((y - centerY) / centerY) * -5;
-      const rotateY = ((x - centerX) / centerX) * 5;
+      const rotateX = Math.max(-5, Math.min(5, ((y - centerY) / centerY) * -4));
+      const rotateY = Math.max(-5, Math.min(5, ((x - centerX) / centerX) * 4));
 
-      card.style.transform = `
-        perspective(900px)
-        rotateX(${rotateX}deg)
-        rotateY(${rotateY}deg)
-        scale(1.015)
-      `;
+      card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.012)`;
     });
 
     card.addEventListener("mouseleave", () => {
@@ -158,6 +217,10 @@ function initParallaxCards() {
     });
   });
 }
+
+/* ============================================================
+   GALLERY FILTERS
+   ============================================================ */
 
 function initGalleryFilters() {
   if (!filterButtons.length || !galleryItems.length) return;
@@ -167,39 +230,31 @@ function initGalleryFilters() {
       const selectedFilter = button.dataset.filter;
 
       filterButtons.forEach((btn) => {
-        btn.classList.remove("active");
+        const isActive = btn === button;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
       });
-
-      button.classList.add("active");
 
       galleryItems.forEach((item) => {
         const itemCategory = item.dataset.category;
         const shouldShow = selectedFilter === "all" || itemCategory === selectedFilter;
-
         item.classList.toggle("hidden", !shouldShow);
-
-        if (shouldShow) {
-          item.animate(
-            [
-              { opacity: 0, transform: "translateY(18px) scale(0.98)" },
-              { opacity: 1, transform: "translateY(0) scale(1)" },
-            ],
-            {
-              duration: 420,
-              easing: "ease-out",
-            }
-          );
-        }
       });
     });
   });
 }
 
+/* ============================================================
+   BOOKING FORM
+   ============================================================ */
+
 function setError(field, message) {
   const formGroup = field.closest(".form-group");
+  if (!formGroup) return;
   const errorMessage = formGroup.querySelector(".error-message");
 
   field.classList.add("error");
+  field.setAttribute("aria-invalid", "true");
 
   if (errorMessage) {
     errorMessage.textContent = message;
@@ -208,9 +263,11 @@ function setError(field, message) {
 
 function clearError(field) {
   const formGroup = field.closest(".form-group");
+  if (!formGroup) return;
   const errorMessage = formGroup.querySelector(".error-message");
 
   field.classList.remove("error");
+  field.removeAttribute("aria-invalid");
 
   if (errorMessage) {
     errorMessage.textContent = "";
@@ -237,15 +294,16 @@ function validateBookingForm() {
   }
 
   if (message.value.trim().length < 10) {
-    setError(message, "Contame un poco más tu idea.");
+    setError(message, "Contame un poco más tu idea (mín. 10 caracteres).");
     isValid = false;
   }
 
   return isValid;
 }
 
-function buildWhatsAppMessage() {
+function buildFormWhatsAppMessage() {
   const name = bookingForm.querySelector("#name").value.trim();
+  const phone = bookingForm.querySelector("#phone").value.trim();
   const service = bookingForm.querySelector("#service").value;
   const message = bookingForm.querySelector("#message").value.trim();
 
@@ -255,7 +313,15 @@ function buildWhatsAppMessage() {
     art: "Obra / arte",
   };
 
-  return `Hola Tu Guaina, soy ${name}. Quiero consultar por: ${serviceLabels[service]}. Mi idea es: ${message}`;
+  let body = `Hola Tu Guaina! Soy ${name}.\n`;
+  body += `Quiero consultar por: ${serviceLabels[service] || service}.\n`;
+  body += `\nMi idea: ${message}`;
+
+  if (phone) {
+    body += `\n\nTel: ${phone}`;
+  }
+
+  return body;
 }
 
 function initBookingForm() {
@@ -271,18 +337,19 @@ function initBookingForm() {
   bookingForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
+    // Honeypot — silently abort if filled
+    const honeypot = bookingForm.querySelector("#website");
+    if (honeypot && honeypot.value.trim() !== "") return;
+
     if (!validateBookingForm()) return;
 
-    const whatsappNumber = "5490000000000";
-    const text = encodeURIComponent(buildWhatsAppMessage());
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${text}`;
+    const whatsappUrl = buildWhatsAppUrl(buildFormWhatsAppMessage());
 
     if (formSuccess) {
       formSuccess.classList.add("show");
     }
 
-    window.open(whatsappUrl, "_blank");
-
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     bookingForm.reset();
 
     setTimeout(() => {
@@ -293,40 +360,34 @@ function initBookingForm() {
   });
 }
 
-function initMagneticButtons() {
-  const buttons = document.querySelectorAll(".btn");
+/* ============================================================
+   MAGNETIC BUTTONS (subtle, desktop only)
+   ============================================================ */
 
-  buttons.forEach((button) => {
+function initMagneticButtons() {
+  if (prefersReducedMotion || isTouchDevice) return;
+
+  document.querySelectorAll(".btn").forEach((button) => {
     button.addEventListener("mousemove", (event) => {
       const rect = button.getBoundingClientRect();
       const x = event.clientX - rect.left - rect.width / 2;
       const y = event.clientY - rect.top - rect.height / 2;
 
-      button.style.transform = `translate(${x * 0.12}px, ${y * 0.18}px)`;
+      button.style.transform = `translate(${x * 0.08}px, ${y * 0.12}px)`;
     });
 
     button.addEventListener("mouseleave", () => {
-      button.style.transform = "translate(0, 0)";
+      button.style.transform = "";
     });
   });
 }
 
-function initScrollProgress() {
-  const progress = document.createElement("div");
-  progress.className = "scroll-progress";
-  document.body.appendChild(progress);
-
-  window.addEventListener("scroll", () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progressWidth = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-
-    progress.style.width = `${progressWidth}%`;
-  });
-}
+/* ============================================================
+   SECTION ACTIVE LINK HIGHLIGHTING
+   ============================================================ */
 
 function initSectionActiveLinks() {
-  const sections = document.querySelectorAll("section[id]");
+  const sections = document.querySelectorAll("main section[id]");
   const navLinks = document.querySelectorAll(".desktop-nav a, .mobile-menu a");
 
   if (!sections.length || !navLinks.length) return;
@@ -352,22 +413,70 @@ function initSectionActiveLinks() {
   sections.forEach((section) => observer.observe(section));
 }
 
+/* ============================================================
+   MARQUEE — duplicate content for seamless loop
+   ============================================================ */
+
 function duplicateMarqueeContent() {
   const marqueeTrack = document.querySelector(".marquee-track");
-
   if (!marqueeTrack) return;
-
   marqueeTrack.innerHTML += marqueeTrack.innerHTML;
 }
+
+/* ============================================================
+   BACK TO TOP
+   ============================================================ */
+
+function initBackToTop() {
+  if (!backToTopBtn) return;
+
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
+  });
+}
+
+/* ============================================================
+   SCROLL PROGRESS BAR
+   ============================================================ */
+
+function initScrollProgress() {
+  const progress = document.createElement("div");
+  progress.className = "scroll-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.appendChild(progress);
+}
+
+/* ============================================================
+   FOOTER YEAR
+   ============================================================ */
+
+function initFooterYear() {
+  if (footerYear) {
+    footerYear.textContent = new Date().getFullYear();
+  }
+}
+
+/* ============================================================
+   PAGE LOADED
+   ============================================================ */
 
 function initPageLoaded() {
   document.body.classList.add("loaded");
 }
 
-window.addEventListener("scroll", handleHeaderScroll);
+/* ============================================================
+   BOOT
+   ============================================================ */
+
+window.addEventListener("scroll", onScroll, { passive: true });
 
 document.addEventListener("DOMContentLoaded", () => {
   initPageLoaded();
+  initWhatsAppLinks();
+  initScrollProgress();
   handleHeaderScroll();
   initMobileMenu();
   initRevealAnimations();
@@ -376,7 +485,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initGalleryFilters();
   initBookingForm();
   initMagneticButtons();
-  initScrollProgress();
   initSectionActiveLinks();
   duplicateMarqueeContent();
+  initBackToTop();
+  initFooterYear();
 });

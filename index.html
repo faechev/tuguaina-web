@@ -3,24 +3,105 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08090b" />
 
-  <title>Tu Guaina | Arte, talleres y tatuajes</title>
+  <title>Tu Guaina – Tatuajes de autor, arte y talleres creativos</title>
 
-  <meta 
-    name="description" 
-    content="Tu Guaina es un universo artístico de pintura, dibujo, filosofía del arte, talleres creativos y tatuajes de autor."
+  <meta
+    name="description"
+    content="Estudio artístico Tu Guaina: tatuajes de autor, talleres creativos de dibujo y pintura, obra visual y filosofía del arte. Reservá tu turno por WhatsApp."
+  />
+  <meta name="author" content="Tu Guaina" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tuguaina.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Tu Guaina" />
+  <meta property="og:title" content="Tu Guaina – Tatuajes de autor, arte y talleres" />
+  <meta property="og:description" content="Universo artístico de pintura, dibujo, talleres creativos y tatuajes de autor. Reservá tu turno por WhatsApp." />
+  <meta property="og:url" content="https://tuguaina.com/" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tatuajes de autor – Tu Guaina" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tu Guaina – Tatuajes de autor, arte y talleres" />
+  <meta name="twitter:description" content="Tatuajes de autor, talleres creativos y obra artística. Reservá por WhatsApp." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=1200&q=80" />
+
+  <!-- Favicon (SVG inline para evitar request adicional) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4efe7'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%2308090b' font-style='italic'%3ETG%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='32' fill='%23f4efe7'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='Georgia,serif' font-size='84' fill='%2308090b' font-style='italic'%3ETG%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- Fonts: Playfair Display (editorial display) + Inter (UI/body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap"
   />
 
   <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- JSON-LD: LocalBusiness + FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TattooParlor",
+    "name": "Tu Guaina",
+    "description": "Estudio artístico de tatuajes de autor, talleres creativos y obra visual.",
+    "url": "https://tuguaina.com/",
+    "telephone": "+5493764100192",
+    "image": "https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=1200&q=80",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "[CIUDAD]",
+      "addressRegion": "Misiones",
+      "addressCountry": "AR",
+      "streetAddress": "[DIRECCIÓN]"
+    },
+    "sameAs": [
+      "https://www.instagram.com/tuguaina",
+      "https://soundcloud.com/tuguaina"
+    ],
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      "opens": "10:00",
+      "closes": "19:00"
+    }]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"¿Cómo reservo un turno?","acceptedAnswer":{"@type":"Answer","text":"Escribinos por WhatsApp y coordinamos una consulta para conocer tu idea, zona del cuerpo y agendar fecha."}},
+      {"@type":"Question","name":"¿Hacés diseños personalizados?","acceptedAnswer":{"@type":"Answer","text":"Sí. Cada tatuaje se piensa desde tu idea, referencia o sensación. También hay flashes disponibles."}},
+      {"@type":"Question","name":"¿Cuánto cuesta un tatuaje?","acceptedAnswer":{"@type":"Answer","text":"El valor depende del tamaño, complejidad y zona. Después de la consulta inicial te paso un presupuesto."}},
+      {"@type":"Question","name":"¿Qué cuidados necesita después?","acceptedAnswer":{"@type":"Answer","text":"Te entrego una guía completa con los cuidados los primeros días y el proceso de cicatrización."}},
+      {"@type":"Question","name":"¿Los talleres son para principiantes?","acceptedAnswer":{"@type":"Answer","text":"Sí, los talleres están pensados para nivel inicial e intermedio. No necesitás experiencia previa."}}
+    ]
+  }
+  </script>
 </head>
 
 <body>
-  <div class="noise"></div>
-  <div class="custom-cursor"></div>
+  <a href="#main" class="skip-link">Saltar al contenido principal</a>
+
+  <div class="noise" aria-hidden="true"></div>
+  <div class="custom-cursor" aria-hidden="true"></div>
 
   <header class="site-header" id="siteHeader">
-    <a href="#" class="brand" aria-label="Ir al inicio">
-      <span class="brand-mark">TG</span>
+    <a href="#inicio" class="brand" aria-label="Tu Guaina, ir al inicio">
+      <span class="brand-mark" aria-hidden="true">TG</span>
       <span class="brand-name">Tu Guaina</span>
     </a>
 
@@ -29,32 +110,40 @@
       <a href="#tatuajes">Tatuajes</a>
       <a href="#talleres">Talleres</a>
       <a href="#filosofia">Filosofía</a>
-      <a href="#turnos">Turnos</a>
+      <a href="#faq">FAQ</a>
+      <a href="#turnos" class="nav-cta">Turnos</a>
     </nav>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
-      <span></span>
-      <span></span>
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="mobileMenu"
+    >
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
     </button>
   </header>
 
-  <aside class="mobile-menu" id="mobileMenu">
-    <nav>
+  <aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Navegación móvil">
       <a href="#obra">Obra</a>
       <a href="#tatuajes">Tatuajes</a>
       <a href="#talleres">Talleres</a>
       <a href="#filosofia">Filosofía</a>
+      <a href="#faq">FAQ</a>
       <a href="#turnos">Turnos</a>
     </nav>
   </aside>
 
-  <main>
+  <main id="main">
     <section class="hero section" id="inicio">
       <div class="hero-content reveal">
         <p class="eyebrow">Arte · piel · pensamiento</p>
 
         <h1>
-          Un universo visual donde el arte se vuelve experiencia.
+          Un universo visual donde el arte se vuelve <em>experiencia</em>.
         </h1>
 
         <p class="hero-description">
@@ -63,33 +152,71 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#turnos" class="btn btn-primary">Reservar turno</a>
+          <a
+            href="#"
+            data-wa-message="Hola Tu Guaina! Quiero reservar un turno, ¿me cuentan disponibilidad?"
+            class="btn btn-primary"
+            aria-label="Reservar turno por WhatsApp"
+          >
+            <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.7.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.4-1.3-3-1.3-4.5 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.6 8.4-8 8.4z"/></svg>
+            Reservar turno
+          </a>
           <a href="#obra" class="btn btn-secondary">Ver obra</a>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-item">
+            <strong>+200</strong>
+            <span>tatuajes realizados</span>
+          </div>
+          <div class="trust-divider" aria-hidden="true"></div>
+          <div class="trust-item">
+            <strong>5★</strong>
+            <span>experiencia personalizada</span>
+          </div>
         </div>
       </div>
 
       <div class="hero-visual reveal">
         <div class="hero-image-card parallax-card">
-          <div class="image-placeholder">
-            <span>Imagen principal</span>
-          </div>
+          <picture>
+            <source
+              srcset="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=900&q=80 900w,
+                      https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=1400&q=80 1400w"
+              sizes="(max-width: 940px) 100vw, 50vw"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=900&q=80"
+              alt="Detalle de tatuaje de línea fina en piel, estilo de autor"
+              width="900"
+              height="1200"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
         </div>
 
-        <div class="floating-note">
+        <aside class="floating-note" role="note" aria-label="Nota destacada">
           <span>01</span>
           <p>Obra viva, tinta, símbolos y pensamiento visual.</p>
-        </div>
+        </aside>
       </div>
     </section>
 
-    <section class="intro-marquee">
+    <section class="intro-marquee" role="presentation" aria-hidden="true">
       <div class="marquee-track">
         <span>Pintura</span>
+        <span aria-hidden="true">✦</span>
         <span>Dibujo</span>
+        <span aria-hidden="true">✦</span>
         <span>Tatuajes</span>
+        <span aria-hidden="true">✦</span>
         <span>Talleres</span>
+        <span aria-hidden="true">✦</span>
         <span>Filosofía del arte</span>
+        <span aria-hidden="true">✦</span>
         <span>Arte de autor</span>
+        <span aria-hidden="true">✦</span>
       </div>
     </section>
 
@@ -98,13 +225,62 @@
 
       <div class="manifesto-content reveal">
         <h2>
-          Dibujar también es pensar. Tatuar también es narrar.
+          Dibujar también es pensar. <em>Tatuar también es narrar.</em>
         </h2>
 
         <p>
           Cada obra nace como una conversación entre cuerpo, símbolo, memoria y presente.
           La línea no solo decora: revela, acompaña y transforma.
         </p>
+      </div>
+    </section>
+
+    <section class="section about-section" id="sobre">
+      <div class="about-grid">
+        <div class="about-media reveal">
+          <picture>
+            <source
+              srcset="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=800&q=80"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=800&q=80"
+              alt="Artista trabajando en estudio con pinceles y materiales"
+              width="800"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </div>
+
+        <div class="about-text reveal">
+          <p class="eyebrow">Sobre Tu Guaina</p>
+          <h2>El arte como forma de habitar.</h2>
+          <p>
+            Tu Guaina es un proyecto artístico que se mueve entre el papel, la piel y la
+            palabra. Una práctica donde el dibujo, la pintura y el tatuaje se cruzan con
+            la filosofía del arte y la creación compartida en talleres.
+          </p>
+          <p>
+            Cada pieza nace de una conversación íntima con quien la encarga: una idea, una
+            memoria, un símbolo. El resultado es una obra única, hecha para acompañar.
+          </p>
+
+          <ul class="about-stats">
+            <li>
+              <strong>+5 años</strong>
+              <span>de trayectoria artística</span>
+            </li>
+            <li>
+              <strong>+200</strong>
+              <span>tatuajes personalizados</span>
+            </li>
+            <li>
+              <strong>+30</strong>
+              <span>talleres dictados</span>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -121,7 +297,14 @@
           <p>
             Diseños personalizados con una mirada artística, simbólica y sensible.
           </p>
-          <a href="#turnos">Consultar turno</a>
+          <a
+            href="#"
+            data-wa-message="Hola! Estoy interesado/a en un tatuaje de autor, quiero consultar un turno."
+            class="card-link"
+            aria-label="Consultar turno de tatuaje por WhatsApp"
+          >
+            Consultar turno <span aria-hidden="true">→</span>
+          </a>
         </article>
 
         <article class="service-card reveal">
@@ -130,7 +313,9 @@
           <p>
             Espacios creativos para explorar dibujo, pintura, percepción y lenguaje visual.
           </p>
-          <a href="#talleres">Ver talleres</a>
+          <a href="#talleres" class="card-link">
+            Ver talleres <span aria-hidden="true">→</span>
+          </a>
         </article>
 
         <article class="service-card reveal">
@@ -139,7 +324,9 @@
           <p>
             Pinturas, dibujos, piezas visuales y universos gráficos disponibles para ver o consultar.
           </p>
-          <a href="#obra">Explorar obra</a>
+          <a href="#obra" class="card-link">
+            Explorar obra <span aria-hidden="true">→</span>
+          </a>
         </article>
       </div>
     </section>
@@ -150,52 +337,108 @@
         <h2>Obras, símbolos y fragmentos visuales</h2>
       </div>
 
-      <div class="gallery-filters reveal">
-        <button class="filter-btn active" data-filter="all">Todo</button>
-        <button class="filter-btn" data-filter="arte">Arte</button>
-        <button class="filter-btn" data-filter="tattoo">Tatuajes</button>
-        <button class="filter-btn" data-filter="taller">Talleres</button>
+      <div class="gallery-filters reveal" role="group" aria-label="Filtros de galería">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">Todo</button>
+        <button class="filter-btn" data-filter="arte" aria-pressed="false">Arte</button>
+        <button class="filter-btn" data-filter="tattoo" aria-pressed="false">Tatuajes</button>
+        <button class="filter-btn" data-filter="taller" aria-pressed="false">Talleres</button>
       </div>
 
       <div class="gallery-grid">
         <article class="gallery-item reveal" data-category="arte">
-          <div class="image-placeholder large">
-            <span>Obra 01</span>
+          <div class="gallery-media">
+            <img
+              src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=800&q=80"
+              alt="Pintura abstracta con trazos sensibles en paleta cálida"
+              width="800"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="gallery-tag">Arte</span>
           </div>
           <h3>Serie visual</h3>
           <p>Pintura / dibujo</p>
         </article>
 
         <article class="gallery-item reveal" data-category="tattoo">
-          <div class="image-placeholder">
-            <span>Tattoo 01</span>
+          <div class="gallery-media">
+            <img
+              src="https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?q=80&w=774&auto=format&fit=crop"
+              alt="Tatuaje de línea fina detallado en piel"
+              width="800"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="gallery-tag">Tattoo</span>
           </div>
           <h3>Tatuaje de autor</h3>
           <p>Línea / símbolo</p>
         </article>
 
         <article class="gallery-item reveal" data-category="taller">
-          <div class="image-placeholder">
-            <span>Taller 01</span>
+          <div class="gallery-media">
+            <img
+              src="https://images.unsplash.com/photo-1616628188859-7a11abb6fcc9?auto=format&fit=crop&w=800&q=85"
+              alt="Personas dibujando juntos en taller creativo de arte"
+              width="800"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="gallery-tag">Taller</span>
           </div>
           <h3>Encuentro creativo</h3>
           <p>Arte / comunidad</p>
         </article>
 
         <article class="gallery-item reveal" data-category="arte">
-          <div class="image-placeholder tall">
-            <span>Obra 02</span>
+          <div class="gallery-media">
+            <img
+              src="https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&w=800&q=80"
+              alt="Detalle de pintura contemporánea con texturas y color"
+              width="800"
+              height="1100"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="gallery-tag">Arte</span>
           </div>
           <h3>Fragmento sensible</h3>
           <p>Color / narrativa</p>
         </article>
 
         <article class="gallery-item reveal" data-category="tattoo">
-          <div class="image-placeholder">
-            <span>Tattoo 02</span>
+          <div class="gallery-media">
+            <img
+              src="https://images.unsplash.com/flagged/photo-1575495407752-bfb6fb0518bf?q=80&w=1058&auto=format&fit=crop"
+              alt="Tatuaje artístico personalizado en piel"
+              width="800"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="gallery-tag">Tattoo</span>
           </div>
           <h3>Pieza en piel</h3>
           <p>Diseño personalizado</p>
+        </article>
+
+        <article class="gallery-item reveal" data-category="taller">
+          <div class="gallery-media">
+            <img
+              src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=800&q=85"
+              alt="Manos pintando sobre lienzo en taller creativo"
+              width="800"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="gallery-tag">Taller</span>
+          </div>
+          <h3>Sesión de dibujo</h3>
+          <p>Proceso / aprendizaje</p>
         </article>
       </div>
     </section>
@@ -204,26 +447,44 @@
       <div class="split-layout">
         <div class="split-text reveal">
           <p class="eyebrow">Tatuajes</p>
-          <h2>Diseños que no buscan repetirse.</h2>
+          <h2>Diseños que no buscan <em>repetirse</em>.</h2>
           <p>
             Cada tatuaje se piensa desde una idea, una imagen o una sensación.
             El objetivo es crear una pieza con identidad propia, conectada con quien la lleva.
           </p>
 
           <ul class="feature-list">
-            <li>Diseños personalizados</li>
-            <li>Flash disponibles</li>
-            <li>Asesoramiento previo</li>
-            <li>Proceso cuidado y profesional</li>
+            <li><span aria-hidden="true">◇</span> Diseños personalizados</li>
+            <li><span aria-hidden="true">◇</span> Flash disponibles</li>
+            <li><span aria-hidden="true">◇</span> Asesoramiento previo</li>
+            <li><span aria-hidden="true">◇</span> Proceso cuidado y profesional</li>
           </ul>
 
-          <a href="#turnos" class="btn btn-primary">Quiero tatuarme</a>
+          <a
+            href="#"
+            data-wa-message="Hola! Quiero tatuarme con Tu Guaina, me gustaría coordinar una consulta."
+            class="btn btn-primary"
+            aria-label="Quiero tatuarme – escribir por WhatsApp"
+          >
+            <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.7.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.4-1.3-3-1.3-4.5 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.6 8.4-8 8.4z"/></svg>
+            Quiero tatuarme
+          </a>
         </div>
 
         <div class="split-media reveal">
-          <div class="image-placeholder vertical">
-            <span>Imagen tattoo</span>
-          </div>
+          <picture>
+            <source
+              srcset="https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=900&q=80"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=900&q=80"
+              alt="Sesión de tatuaje en estudio, proceso de trabajo"
+              width="900"
+              height="1300"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
         </div>
       </div>
     </section>
@@ -231,24 +492,176 @@
     <section class="section workshops" id="talleres">
       <div class="section-header reveal">
         <p class="eyebrow">Talleres</p>
-        <h2>Aprender a mirar, crear y pensar con las manos.</h2>
+        <h2>Aprender a mirar, crear y <em>pensar con las manos</em>.</h2>
       </div>
 
       <div class="workshop-card reveal">
-        <div>
+        <div class="workshop-info">
           <h3>Taller de arte</h3>
           <p>
             Un espacio para explorar técnicas, sensibilidad visual y procesos creativos.
+            Pensado para quienes quieren dibujar, pintar y compartir mirada.
           </p>
+
+          <ul class="workshop-details">
+            <li><strong>Modalidad:</strong> Presencial</li>
+            <li><strong>Duración:</strong> 8 encuentros</li>
+            <li><strong>Nivel:</strong> Inicial / intermedio</li>
+            <li><strong>Cupos:</strong> Limitados</li>
+          </ul>
         </div>
 
-        <div class="workshop-meta">
-          <span>Modalidad presencial</span>
-          <span>Cupos limitados</span>
-          <span>Nivel inicial/intermedio</span>
+        <div class="workshop-cta">
+          <a
+            href="#"
+            data-wa-message="Hola! Quiero info sobre el taller de arte: cupos, fechas y precios."
+            class="btn btn-primary"
+            aria-label="Consultar cupo del taller por WhatsApp"
+          >
+            <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.7.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.4-1.3-3-1.3-4.5 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.6 8.4-8 8.4z"/></svg>
+            Consultar cupo
+          </a>
         </div>
+      </div>
+    </section>
 
-        <a href="#turnos" class="btn btn-secondary">Consultar cupo</a>
+    <section class="section testimonials-section" id="testimonios">
+      <div class="section-header reveal">
+        <p class="eyebrow">Testimonios</p>
+        <h2>Quienes ya pasaron por el estudio</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <figure class="testimonial-card reveal">
+          <div class="stars" aria-label="5 estrellas">★★★★★</div>
+          <blockquote>
+            <p>
+              "Hicimos una sesión muy charlada antes del tatuaje. Se nota la sensibilidad
+              detrás del trazo. Quedó hermoso y muy mío."
+            </p>
+          </blockquote>
+          <figcaption>
+            <strong>Camila R.</strong>
+            <span>Posadas</span>
+          </figcaption>
+        </figure>
+
+        <figure class="testimonial-card reveal">
+          <div class="stars" aria-label="5 estrellas">★★★★★</div>
+          <blockquote>
+            <p>
+              "El taller fue un viaje. Entendí cosas de mi propio dibujo que no veía.
+              Espacio respetuoso, materiales preparados, todo cuidado."
+            </p>
+          </blockquote>
+          <figcaption>
+            <strong>Lautaro M.</strong>
+            <span>Estudiante</span>
+          </figcaption>
+        </figure>
+
+        <figure class="testimonial-card reveal">
+          <div class="stars" aria-label="5 estrellas">★★★★★</div>
+          <blockquote>
+            <p>
+              "La pieza que llevo en el brazo cuenta una historia. No es decoración,
+              es identidad. Volvería mil veces."
+            </p>
+          </blockquote>
+          <figcaption>
+            <strong>Sol P.</strong>
+            <span>Misiones</span>
+          </figcaption>
+        </figure>
+
+        <figure class="testimonial-card reveal">
+          <div class="stars" aria-label="5 estrellas">★★★★★</div>
+          <blockquote>
+            <p>
+              "Llegué con una idea muy difusa y me llevé un diseño único. Profesional
+              de principio a fin, higiene impecable."
+            </p>
+          </blockquote>
+          <figcaption>
+            <strong>Nico T.</strong>
+            <span>Cliente recurrente</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="section-header reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2>Preguntas frecuentes</h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>
+            <span>¿Cómo reservo un turno?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <p>
+            Escribinos por WhatsApp y coordinamos una consulta previa para conocer tu idea,
+            zona del cuerpo y agendar fecha.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>¿Hacés diseños personalizados o solo flashes?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <p>
+            Trabajo principalmente con diseños personalizados, pensados a partir de tu idea o
+            referencia. También hay flashes disponibles cada cierto tiempo.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>¿Cuánto cuesta un tatuaje?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <p>
+            Depende del tamaño, complejidad, zona y tiempo estimado. Después de la consulta
+            inicial te paso un presupuesto claro, sin sorpresas.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>¿Qué cuidados necesita después del tatuaje?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <p>
+            Te entrego una guía completa con los cuidados de los primeros días: limpieza,
+            hidratación, sol y actividad física. Acompaño el proceso de cicatrización.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>¿Los talleres son para principiantes?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <p>
+            Sí, están pensados para nivel inicial e intermedio. No necesitás experiencia
+            previa, solo ganas de explorar.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>¿Puedo seña con transferencia?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <p>
+            Sí. Para confirmar el turno se pide una seña por transferencia que se descuenta
+            del valor final del trabajo.
+          </p>
+        </details>
       </div>
     </section>
 
@@ -258,58 +671,222 @@
         <h2>Reservá una consulta para tatuaje o taller.</h2>
         <p>
           Contame qué idea tenés, en qué zona del cuerpo sería o qué taller te interesa.
-          Después coordinamos disponibilidad y próximos pasos.
+          Después coordinamos disponibilidad y próximos pasos por WhatsApp.
         </p>
+
+        <a
+          href="#"
+          data-wa-message="Hola Tu Guaina! Quiero reservar un turno, ¿me cuentan disponibilidad?"
+          class="btn btn-whatsapp"
+          aria-label="Escribir directo por WhatsApp"
+        >
+          <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.7.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.4-1.3-3-1.3-4.5 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.6 8.4-8 8.4z"/></svg>
+          Escribir por WhatsApp
+        </a>
+
+        <p class="booking-or"><span>o completá el formulario</span></p>
       </div>
 
-      <form class="booking-form reveal" id="bookingForm">
+      <form class="booking-form reveal" id="bookingForm" novalidate>
         <div class="form-group">
           <label for="name">Nombre</label>
-          <input type="text" id="name" name="name" placeholder="Tu nombre" />
-          <small class="error-message"></small>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Tu nombre"
+            autocomplete="name"
+            aria-required="true"
+            aria-describedby="name-error"
+          />
+          <small class="error-message" id="name-error"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Teléfono <span class="optional">(opcional)</span></label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="+54 9 ..."
+            autocomplete="tel"
+            aria-describedby="phone-error"
+          />
+          <small class="error-message" id="phone-error"></small>
         </div>
 
         <div class="form-group">
           <label for="service">Tipo de consulta</label>
-          <select id="service" name="service">
+          <select id="service" name="service" aria-required="true" aria-describedby="service-error">
             <option value="">Seleccionar</option>
             <option value="tattoo">Tatuaje</option>
             <option value="workshop">Taller</option>
             <option value="art">Obra / arte</option>
           </select>
-          <small class="error-message"></small>
+          <small class="error-message" id="service-error"></small>
         </div>
 
         <div class="form-group">
           <label for="message">Mensaje</label>
-          <textarea id="message" name="message" placeholder="Contame tu idea"></textarea>
-          <small class="error-message"></small>
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Contame tu idea, referencias, zona, etc."
+            aria-required="true"
+            aria-describedby="message-error"
+          ></textarea>
+          <small class="error-message" id="message-error"></small>
         </div>
 
-        <button type="submit" class="btn btn-primary">
-          Enviar consulta
+        <!-- Honeypot anti-spam -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">No completar</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.7.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.4-1.3-3-1.3-4.5 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.6 8.4-8 8.4z"/></svg>
+          Enviar por WhatsApp
         </button>
 
-        <p class="form-success" id="formSuccess">
-          Consulta lista. Podés conectar este formulario a WhatsApp, email o backend.
+        <p class="form-success" id="formSuccess" role="status" aria-live="polite">
+          ¡Listo! Te estamos redirigiendo a WhatsApp.
         </p>
       </form>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div>
-      <h2>Tu Guaina</h2>
-      <p>Arte, talleres, filosofía y tatuajes de autor.</p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2>Tu Guaina</h2>
+        <p>Arte, talleres, filosofía y tatuajes de autor.</p>
+
+        <div class="footer-socials">
+          <a
+            href="https://www.instagram.com/tuguaina"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram de Tu Guaina"
+            class="social-icon"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1c2.7 0 4.9 2.2 4.9 4.9s-2.2 4.9-4.9 4.9-4.9-2.2-4.9-4.9 2.2-4.9 4.9-4.9zm0 8.1c1.8 0 3.2-1.4 3.2-3.2s-1.4-3.2-3.2-3.2-3.2 1.4-3.2 3.2 1.4 3.2 3.2 3.2zm6.3-8.3c0 .6-.5 1.1-1.1 1.1s-1.1-.5-1.1-1.1.5-1.1 1.1-1.1 1.1.5 1.1 1.1z"/></svg>
+            <span class="sr-only">Instagram</span>
+          </a>
+          <a
+            href="#"
+            data-wa-message="Hola Tu Guaina! Quiero hacer una consulta."
+            aria-label="WhatsApp de Tu Guaina"
+            class="social-icon"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.7.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+            <span class="sr-only">WhatsApp</span>
+          </a>
+          <a
+            href="https://soundcloud.com/tuguaina"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="SoundCloud de Tu Guaina"
+            class="social-icon"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.175 12.225c-.017.061-.03.124-.03.19 0 .54.396.983.883.983.427 0 .783-.303.866-.718l.578-3.134-.578-3.246c-.083-.417-.44-.718-.866-.718-.487 0-.883.444-.883.984 0 .066.013.13.03.19L.994 12.16c-.01.021-.019.043-.019.066zM3.91 10.54l-.56 2.86.56 2.817c.097.489.517.85.99.85.498 0 .912-.377.984-.878l.636-2.79-.636-2.86c-.072-.5-.486-.877-.984-.877-.473 0-.893.361-.99.878zm3.077-1.164l-.615 4.024.615 3.862c.12.538.586.935 1.128.935.574 0 1.054-.433 1.12-1.013l.7-3.784-.7-4.024c-.066-.58-.546-1.013-1.12-1.013-.542 0-1.008.397-1.128.935zm3.077-.497l-.645 4.52.645 4.217c.141.592.668 1.017 1.27 1.017.63 0 1.162-.462 1.265-1.09l.736-4.144-.736-4.52c-.103-.628-.635-1.09-1.265-1.09-.602 0-1.129.425-1.27 1.017zm3.077-1.157l-.68 5.678.68 4.65c.162.636.727 1.087 1.39 1.087.694 0 1.27-.497 1.37-1.172l.773-4.565-.773-5.678c-.1-.675-.676-1.172-1.37-1.172-.663 0-1.228.45-1.39 1.087zm3.076-.956l-.716 6.634.716 4.9c.182.698.82 1.21 1.57 1.21.786 0 1.427-.563 1.51-1.348l.813-4.762-.813-6.634c-.083-.785-.724-1.348-1.51-1.348-.75 0-1.388.512-1.57 1.21zm3.08.265l-.752 6.37.752 4.848c.203.748.887 1.288 1.684 1.288.843 0 1.526-.597 1.673-1.418l.852-4.718-.852-6.37c-.147-.82-.83-1.418-1.673-1.418-.797 0-1.481.54-1.684 1.288z"/></svg>
+            <span class="sr-only">SoundCloud</span>
+          </a>
+        </div>
+
+        <div class="soundcloud-player">
+          <iframe
+            width="100%"
+            height="72"
+            scrolling="no"
+            frameborder="no"
+            allow="autoplay"
+            loading="lazy"
+            title="Tu Guaina en SoundCloud"
+            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/tuguaina&color=%23d7193f&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"
+          ></iframe>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Explorar</h3>
+        <ul>
+          <li><a href="#obra">Obra</a></li>
+          <li><a href="#tatuajes">Tatuajes</a></li>
+          <li><a href="#talleres">Talleres</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#turnos">Turnos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Contacto</h3>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-label">WhatsApp</span>
+            <a
+              href="#"
+              data-wa-message="Hola Tu Guaina! Quiero hacer una consulta."
+            >+54 9 3764 10-0192</a>
+          </li>
+          <li>
+            <span class="contact-label">Dirección</span>
+            <span>[DIRECCIÓN]</span>
+          </li>
+          <li>
+            <span class="contact-label">Horarios</span>
+            <span>[HORARIOS]</span>
+          </li>
+          <li>
+            <span class="contact-label">Instagram</span>
+            <a
+              href="https://www.instagram.com/tuguaina"
+              target="_blank"
+              rel="noopener noreferrer"
+            >@tuguaina</a>
+          </li>
+          <li>
+            <span class="contact-label">SoundCloud</span>
+            <a
+              href="https://soundcloud.com/tuguaina"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Escuchar en SoundCloud</a>
+          </li>
+        </ul>
+      </div>
     </div>
 
-    <div class="footer-links">
-      <a href="#obra">Obra</a>
-      <a href="#tatuajes">Tatuajes</a>
-      <a href="#talleres">Talleres</a>
-      <a href="#turnos">Turnos</a>
+    <div class="footer-bottom">
+      <p>&copy; <span id="footerYear"></span> Tu Guaina. Todos los derechos reservados.</p>
+      <p class="footer-credit">Hecho con tinta, código y cariño.</p>
     </div>
   </footer>
+
+  <!-- Floating WhatsApp button -->
+  <a
+    href="#"
+    data-wa-message="Hola Tu Guaina! Quiero hacer una consulta."
+    class="whatsapp-float"
+    aria-label="Abrir chat de WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.7.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.4-1.3-3-1.3-4.5 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.6 8.4-8 8.4z"/>
+    </svg>
+    <span class="whatsapp-float-pulse" aria-hidden="true"></span>
+  </a>
+
+  <!-- Back to top button -->
+  <button
+    type="button"
+    class="back-to-top"
+    id="backToTop"
+    aria-label="Volver arriba"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
 
   <script src="js/main.js"></script>
 </body>
